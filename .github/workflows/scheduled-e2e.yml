@@ -1,0 +1,48 @@
+name: Scheduled E2E Tests
+
+on:
+  schedule:
+    # 15:00 HKT (UTC+8) every Wednesday = 07:00 UTC
+    - cron: '0 7 * * 3'
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: Run automation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: npm test
+
+      - name: Upload Cucumber HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-${{ github.run_id }}
+          path: cucumber-report/
+          retention-days: 30
+
+      - name: Upload JUnit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-results-${{ github.run_id }}
+          path: cucumber-report/junit.xml
+          retention-days: 30

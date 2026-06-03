@@ -1,0 +1,6 @@
+node_modules/
+cucumber-report/
+test-results/
+playwright-report/
+.env
+*.log

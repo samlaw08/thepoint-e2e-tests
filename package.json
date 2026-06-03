@@ -1,0 +1,21 @@
+{
+  "name": "thepoint-e2e-tests",
+  "version": "1.0.0",
+  "description": "Browser automation (Gherkin + Playwright) for The Point EN site",
+  "scripts": {
+    "test": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs",
+    "test:headed": "HEADED=1 npm test",
+    "test:pages": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --profile pages",
+    "test:journey": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --profile journey",
+    "test:journey:headed": "HEADED=1 npm run test:journey",
+    "report:gherkin": "open cucumber-report/index.html",
+    "report:generate": "node scripts/generate-html-report.mjs"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.52.0",
+    "tsx": "^4.22.3",
+    "typescript": "^5.8.3"
+  }
+}
